@@ -1,0 +1,88 @@
+# Flow Matching-Based PET Image Reconstruction
+
+[Fumio Hashimoto](https://sites.google.com/view/fumio-hashimoto/), Ziqian Huang, Tatsuya Yokota, and [Kuang Gong](https://gong-lab.com/)
+
+This repository provides code for 2D FDG PET image reconstruction using
+an unconditional flow matching model and penalized EM.
+
+**Preprint** — [Flow Matching-Based PET Image Reconstruction](https://arxiv.org/abs/2608.20112), arXiv:2608.20112 (2026).
+
+## Requirements
+
+Flow reconstruction requires a CUDA-capable NVIDIA GPU. MLEM can also run on CPU.
+Create and activate the Conda environment with
+
+```bash
+conda env create -f environment.yml
+conda activate flowrecon
+```
+
+## Quick Start
+
+Download links for the pretrained model and test data will be added here.
+
+1. Save the pretrained model as `./checkpoints/ema.30000.pt`.
+2. Save the test data as `./data/test_data.npz`.
+3. Run the reconstruction from the repository root.
+
+   ```bash
+   bash run_flowrecon_2d.sh
+   ```
+
+4. Find the five reconstructions and their pixelwise mean in `./results/`.
+
+   ```text
+   results/output_proposed1.npy
+   results/output_proposed2.npy
+   results/output_proposed3.npy
+   results/output_proposed4.npy
+   results/output_proposed5.npy
+   results/output_proposed_mean.npy
+   ```
+
+**MLEM baseline** (optional)
+
+With only `./data/test_data.npz`, run 100 MLEM iterations on the same measurement.
+
+```bash
+bash run_mlem_2d.sh
+```
+
+The output is `results/output_mlem.npy`. To try a different iteration count
+without overwriting the first result, run `bash run_mlem_2d.sh --mlem-iters 50 --out results/mlem50`.
+
+## Notes
+
+- This implementation reconstructs one 128 × 128 PET slice without MRI input.
+- PET forward and back projection use [parallelproj](https://parallelproj.readthedocs.io/).
+- MLEM starts from a uniform image of ones and uses the same attenuation factors as flow reconstruction.
+- Edit [run_flowrecon_2d.sh](run_flowrecon_2d.sh) to change `K=50`, `N=10`, `BETA=50` or `RUNS=5`.
+
+## Citation
+
+If you use this code in your research, please cite the preprint.
+
+```bibtex
+@misc{Hashimoto2026FlowRecon,
+  title         = {Flow Matching-Based {PET} Image Reconstruction},
+  author        = {Hashimoto, Fumio and Huang, Ziqian and Yokota, Tatsuya and Gong, Kuang},
+  year          = {2026},
+  eprint        = {2608.20112},
+  archivePrefix = {arXiv},
+  primaryClass  = {eess.IV},
+  url           = {https://arxiv.org/abs/2608.20112}
+}
+```
+
+## Acknowledgements
+
+- [OpenAI guided-diffusion](https://github.com/openai/guided-diffusion) and
+  [rectified-flow-pytorch](https://github.com/lucidrains/rectified-flow-pytorch)
+- [DDIPrecon for PET](https://github.com/fumiohashimoto/DDIPrecon_for_PET) and [parallelproj](https://parallelproj.readthedocs.io/)
+- [BrainWeb](https://brainweb.bic.mni.mcgill.ca/) simulation data
+
+See [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Contact
+
+For questions, please contact [Fumio Hashimoto](mailto:fumio.hashimo@ufl.edu).
