@@ -24,9 +24,10 @@ conda activate flowrecon
 
 Download links for the pretrained model and test data will be added here.
 
-1. Save the pretrained model as `./checkpoints/ema.30000.pt`.
-2. Save the test data as `./data/test_data.npz`.
-3. Run the reconstruction from the repository root.
+1. Download the pretrained model and test data from [this link](https://drive.google.com/drive/folders/1wWljph4DQ-Sy4-TbTnx1idx2dXrbOIJ7?usp=sharing).
+2. Save the pretrained model as `./checkpoints/ema.30000.pt`
+   and the test data as `./data/test_data.npz`.
+3. Run:
 
    ```bash
    bash run_flowrecon_2d.sh
