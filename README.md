@@ -9,7 +9,7 @@ an unconditional flow matching model and penalized EM.
 
 ## Overview
 
-![Framework](overview.pdf)
+![Framework](figs/overview.svg)
 
 ## Requirements
 
