@@ -9,7 +9,8 @@ an unconditional flow matching model and penalized EM.
 
 ## Requirements
 
-A CUDA-capable NVIDIA GPU and Conda are required. Create and activate the environment with
+Flow reconstruction requires a CUDA-capable NVIDIA GPU. MLEM can also run on CPU.
+Create and activate the Conda environment with
 
 ```bash
 conda env create -f environment.yml
@@ -39,10 +40,22 @@ Download links for the pretrained model and test data will be added here.
    results/output_proposed_mean.npy
    ```
 
+**MLEM baseline** (optional)
+
+With only `./data/test_data.npz`, run 100 MLEM iterations on the same measurement.
+
+```bash
+bash run_mlem_2d.sh
+```
+
+The output is `results/output_mlem.npy`. To try a different iteration count
+without overwriting the first result, run `bash run_mlem_2d.sh --mlem-iters 50 --out results/mlem50`.
+
 ## Notes
 
 - This implementation reconstructs one 128 × 128 PET slice without MRI input.
 - PET forward and back projection use [parallelproj](https://parallelproj.readthedocs.io/).
+- MLEM starts from a uniform image of ones and uses the same attenuation factors as flow reconstruction.
 - Edit [run_flowrecon_2d.sh](run_flowrecon_2d.sh) to change `K=50`, `N=10`, `BETA=50` or `RUNS=5`.
 
 ## Citation
