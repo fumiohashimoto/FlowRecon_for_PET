@@ -1,6 +1,6 @@
 # Flow Matching-Based PET Image Reconstruction
 
-[Fumio Hashimoto](https://sites.google.com/view/fumio-hashimoto/), Ziqian Huang, Tatsuya Yokota, and [Kuang Gong](https://gong-lab.com/)
+[Fumio Hashimoto](https://fumiohashimoto.github.io/), Ziqian Huang, Tatsuya Yokota, and [Kuang Gong](https://gong-lab.com/)
 
 This repository provides code for 2D FDG PET image reconstruction using
 an unconditional flow matching model and penalized EM.
@@ -9,7 +9,6 @@ an unconditional flow matching model and penalized EM.
 
 ## Requirements
 
-Flow reconstruction requires a CUDA-capable NVIDIA GPU. MLEM can also run on CPU.
 Create and activate the Conda environment with
 
 ```bash
@@ -42,7 +41,7 @@ Download links for the pretrained model and test data will be added here.
 
 **MLEM baseline** (optional)
 
-With only `./data/test_data.npz`, run 100 MLEM iterations on the same measurement.
+Run 100 MLEM iterations on the same measurement.
 
 ```bash
 bash run_mlem_2d.sh
@@ -53,9 +52,8 @@ without overwriting the first result, run `bash run_mlem_2d.sh --mlem-iters 50 -
 
 ## Notes
 
-- This implementation reconstructs one 128 × 128 PET slice without MRI input.
+- This implementation reconstructs one 128 × 128 slice.
 - PET forward and back projection use [parallelproj](https://parallelproj.readthedocs.io/).
-- MLEM starts from a uniform image of ones and uses the same attenuation factors as flow reconstruction.
 - Edit [run_flowrecon_2d.sh](run_flowrecon_2d.sh) to change `K=50`, `N=10`, `BETA=50` or `RUNS=5`.
 
 ## Citation
