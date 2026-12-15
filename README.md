@@ -1,6 +1,6 @@
 # Flow Matching-Based PET Image Reconstruction
 
-[Fumio Hashimoto](https://fumiohashimoto.github.io/), Ziqian Huang, Tatsuya Yokota, and [Kuang Gong](https://gong-lab.com/)
+[Fumio Hashimoto](https://fumiohashimoto.github.io/), Ziqian Huang, [Tatsuya Yokota](https://sites.google.com/site/yokotatsuya/), and [Kuang Gong](https://gong-lab.com/)
 
 This repository provides code for 2D FDG PET image reconstruction using
 an unconditional flow matching model and penalized EM.
