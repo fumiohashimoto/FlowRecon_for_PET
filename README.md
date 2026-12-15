@@ -7,6 +7,10 @@ an unconditional flow matching model and penalized EM.
 
 **Preprint** — [Flow Matching-Based PET Image Reconstruction](https://arxiv.org/abs/2608.20112), arXiv:2608.20112 (2026).
 
+## Overview
+
+![Framework](overview.pdf)
+
 ## Requirements
 
 Create and activate the Conda environment with
