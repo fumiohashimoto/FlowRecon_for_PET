@@ -2,8 +2,7 @@
 
 [Fumio Hashimoto](https://fumiohashimoto.github.io/), Ziqian Huang, [Tatsuya Yokota](https://sites.google.com/site/yokotatsuya/), and [Kuang Gong](https://gong-lab.com/)
 
-This repository provides code for 2D FDG PET image reconstruction using
-an unconditional flow matching model and penalized EM.
+This repository provides simulation code for 2D PET image reconstruction using a flow matching model and penalized EM.
 
 **Preprint** — [Flow Matching-Based PET Image Reconstruction](https://arxiv.org/abs/2608.20112), arXiv:2608.20112 (2026).
 
@@ -21,8 +20,6 @@ conda activate flowrecon
 ```
 
 ## Quick Start
-
-Download links for the pretrained model and test data will be added here.
 
 1. Download the pretrained model and test data from [this link](https://drive.google.com/drive/folders/1wWljph4DQ-Sy4-TbTnx1idx2dXrbOIJ7?usp=sharing).
 2. Save the pretrained model as `./checkpoints/ema.30000.pt`
