@@ -1,4 +1,4 @@
-# Flow Matching-Based PET Image Reconstruction
+# PET-FlowMAP: Flow Matching-Based PET Image Reconstruction
 
 [Fumio Hashimoto](https://fumiohashimoto.github.io/), Ziqian Huang, [Tatsuya Yokota](https://sites.google.com/site/yokotatsuya/), and [Kuang Gong](https://gong-lab.com/)
 
