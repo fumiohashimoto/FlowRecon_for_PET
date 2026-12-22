@@ -9,6 +9,7 @@ This repository provides simulation code for 2D PET image reconstruction using a
 ## Overview
 
 ![Framework](figs/overview.svg)
+Overview of (a) PET-FlowDPS and (b) the proposed PET-FlowMAP. In step (1), both methods estimate a destination image using the pretrained flow model. In step (2), (a) PET-FlowDPS applies a data-consistency update using the gradient of the log-likelihood, and (b) PET-FlowMAP performs a MAP reconstruction that balances data fidelity and the conditional flow-based prior. In step (3), the refined destination estimate is propagated to the next flow time point using the respective stochastic propagation rules. The purple contours in step (2) represent the PET log-likelihood, and the blue contours in (b-2) represent the conditional flow-based prior approximated by a Gaussian distribution.
 
 ## Requirements
 
